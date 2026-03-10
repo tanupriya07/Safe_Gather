@@ -1,0 +1,125 @@
+<div class="map-card">
+    <div class="map-header">
+      <h2>Live Venue Map</h2>
+      <div class="legend">
+        <div class="legend-item"><div class="dot safe"></div><span>Safe</span></div>
+        <div class="legend-item"><div class="dot moderate"></div><span>Moderate</span></div>
+        <div class="legend-item"><div class="dot risk"></div><span>Risk</span></div>
+        <div class="legend-item"><div class="dot danger"></div><span>Danger</span></div>
+      </div>
+    </div>
+  
+    <div class="map-container">
+      @if (activeCamera(); as camera) {
+        <!-- Azure Blob Video Stage -->
+        <div class="video-stage">
+          <video [src]="getVideoUrl(camera.videoUrl)" autoplay muted controls preload="metadata"></video>
+          
+          <div class="side-panel">
+            <!-- Header -->
+            <div class="panel-header">
+              <!-- <span class="live-badge">● LIVE</span> -->
+              <button class="close-btn" (click)="crowdData.setActiveCamera(null)">✕ Return to Map</button>
+            </div>
+        
+            <!-- Camera Info -->
+            <div class="panel-section ">
+              <div class="section-label">LOCATION</div>
+              <div class="section-value">{{ camera.location }}</div>
+              <div class="section-sub">{{ camera.id }} · {{ camera.ipAddress }}</div>
+            </div>
+        
+            @if (getZoneForCamera(camera); as zone) {
+              <!-- Risk Level -->
+              <div class="panel-section risk">
+                <div class="section-label">RISK LEVEL</div>
+                <div class="risk-badge" [attr.data-risk]="zone.riskLevel">
+                  {{ zone.riskLevel }}
+                </div>
+              </div>
+        
+              <!-- Stats Grid -->
+              <div class="stats-grid">
+                <div class="stat">
+                  <div class="stat-value">{{ zone.peopleCount }}</div>
+                  <div class="stat-label">People</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-value">{{ zone.density | number:'1.2-2' }}</div>
+                  <div class="stat-label">Density/m²</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-value">{{ zone.avgSpeed | number:'1.1-1' }}</div>
+                  <div class="stat-label">Avg Speed</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-value">{{ zone.area }}</div>
+                  <div class="stat-label">Area m²</div>
+                </div>
+              </div>
+        
+              <!-- Bottleneck Warning -->
+              @if (zone.bottleneck) {
+                <div class="bottleneck-warning">
+                  ⚠ Bottleneck Detected
+                </div>
+              }
+            }
+          </div>
+          
+        </div>
+      } @else {
+
+      
+        <!-- Grid Background -->
+        <svg class="grid-bg">
+          <defs>
+            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="white" stroke-width="0.5"/>>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid)" />
+        </svg>
+    
+        <!-- Zones Loop -->
+        <div *ngFor="let zone of zones" 
+            class="zone-marker"
+            [class.selected]="isSelected(zone)"
+            [style.left.%]="zone.position.x"
+            [style.top.%]="zone.position.y"
+            [style.transform]="'translate(-50%, -50%)'"
+            (click)="onZoneClick(zone)">
+          
+          <!-- Pulsing Effect -->
+          <div *ngIf="zone.riskLevel === 'DANGER' || zone.riskLevel === 'RISK'"
+              class="pulse-effect"
+              [style.backgroundColor]="getRiskColor(zone.riskLevel)">
+          </div>
+    
+          <!-- Main Circle -->
+          <div class="zone-circle"
+              [style.backgroundColor]="getRiskColor(zone.riskLevel) + '33'"
+              [style.borderColor]="getRiskColor(zone.riskLevel)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" 
+                stroke="currentColor" stroke-width="2" [style.color]="getRiskColor(zone.riskLevel)">
+              <ng-container [ngSwitch]="getRiskIcon(zone.riskLevel)">
+                <g *ngSwitchCase="'check-circle'"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></g>
+                <g *ngSwitchCase="'alert-circle'"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></g>
+                <g *ngSwitchCase="'alert-triangle'"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></g>
+                <g *ngSwitchCase="'x-circle'"><circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path></g>
+              </ng-container>
+            </svg>
+          </div>
+    
+          <!-- Label -->
+          <div class="zone-label">
+            <div class="name">{{ zone.name }}</div>
+            <div class="people-count">{{ zone.peopleCount }} people</div>
+          </div>
+    
+          <!-- Bottleneck -->
+          <div *ngIf="zone.bottleneck" class="bottleneck-indicator">!</div>
+        </div>}
+    </div>
+  </div>
+  

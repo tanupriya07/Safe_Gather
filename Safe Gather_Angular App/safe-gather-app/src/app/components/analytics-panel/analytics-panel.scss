@@ -1,0 +1,140 @@
+// Theme Variables
+$bg-card: #0f172a;      // slate-900
+$bg-inset: #1e293b;     // slate-800
+$text-muted: #94a3b8;   // gray-400
+$blue-accent: #2563eb;  // blue-600
+$purple-accent: #a855f7; // purple-500
+$green-accent: #22c55e;  // green-500
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.analytics-container {
+  background-color: $bg-card;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+
+    h2 { color: white; font-size: 1.125rem; margin: 0; font-weight: 600; }
+  }
+
+  .time-range-group {
+    display: flex;
+    background-color: $bg-inset;
+    border-radius: 0.25rem;
+    overflow: hidden;
+
+    button {
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      border: none;
+      background: transparent;
+      color: $text-muted;
+      cursor: pointer;
+      transition: all 0.2s;
+
+      &.active {
+        background-color: $blue-accent;
+        color: white;
+      }
+    }
+  }
+
+  // The Scrollable Area
+  .content-area {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 4px; // Space for custom scrollbar
+
+    // Custom Scrollbar Logic
+    &::-webkit-scrollbar { width: 6px; }
+    &::-webkit-scrollbar-track { background: $bg-card; border-radius: 3px; }
+    &::-webkit-scrollbar-thumb { 
+      background: #334155; 
+      border-radius: 3px; 
+      &:hover { background: #475569; }
+    }
+  }
+
+  // Metric Selector Grid
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+
+    .metric-btn {
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      border: 2px solid transparent;
+      background-color: $bg-inset;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+
+      &:hover { transform: scale(1.05); }
+      &:active { transform: scale(0.95); }
+
+      .icon-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.25rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: white;
+      }
+
+      .big-value { font-size: 1.5rem; font-weight: 700; color: white; }
+      .sub-unit { font-size: 0.75rem; color: #cbd5e1; }
+
+      // Active Ring Colors
+      &.active-density { border-color: $blue-accent; background-color: $blue-accent; }
+      &.active-people { border-color: $purple-accent; background-color: $purple-accent; }
+      &.active-speed { border-color: $green-accent; background-color: $green-accent; }
+    }
+  }
+
+  // Chart Styling
+  .chart-card {
+    background-color: $bg-inset;
+    border-radius: 0.5rem;
+    padding: 1rem;
+
+    .chart-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      h3 { font-size: 0.875rem; color: white; margin: 0; }
+    }
+
+    .trend-text {
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      &.up { color: $green-accent; }
+      &.down { color: #ef4444; }
+      &.stable { color: $text-muted; }
+    }
+  }
+}
+
+// SVG Chart Specifics
+.hover-point {
+  transition: r 0.2s ease;
+  cursor: pointer;
+  &:hover { r: 6; }
+}

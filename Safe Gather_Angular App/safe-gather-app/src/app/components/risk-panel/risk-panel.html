@@ -1,0 +1,103 @@
+<div class="risk-card">
+    <div class="card-header">
+      <h2>Risk Assessment</h2>
+      <svg class="header-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+        <line x1="12" y1="9" x2="12" y2="13"></line>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </svg>
+    </div>
+  
+    <!-- Overall Risk Score -->
+    <div class="score-section">
+      <div class="score-header">
+        <span class="label">Overall Risk Level</span>
+        <span class="value" [style.color]="getRiskColor(overallRisk)">
+          {{ getRiskLabel(overallRisk) }}
+        </span>
+      </div>
+      <div class="progress-container">
+        <div class="progress-bar"
+             [style.backgroundColor]="getRiskColor(overallRisk)"
+             [style.width.%]="overallRisk">
+        </div>
+      </div>
+      <div class="axis-labels">
+        <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+      </div>
+    </div>
+  
+    <!-- Critical Zones -->
+    <div *ngIf="dangerZones.length > 0" class="alert-box danger">
+      <div class="alert-title-row">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+        </svg>
+        <span>{{ dangerZones.length }} Critical Zone{{ dangerZones.length > 1 ? 's' : '' }}</span>
+      </div>
+      <div *ngFor="let zone of dangerZones" class="alert-item">
+        <b>{{ zone.name }}</b>: {{ zone.peopleCount }} people ({{ zone.density | number:'1.1-1' }} p/m²)
+      </div>
+    </div>
+  
+    <!-- High Risk Zones -->
+    <div *ngIf="riskZones.length > 0" class="alert-box risk">
+      <div class="alert-title-row">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+        </svg>
+        <span>{{ riskZones.length }} High Risk Zone{{ riskZones.length > 1 ? 's' : '' }}</span>
+      </div>
+      <div *ngFor="let zone of riskZones" class="alert-item">
+        <b>{{ zone.name }}</b>: {{ zone.peopleCount }} people ({{ zone.density | number:'1.1-1' }} p/m²)
+      </div>
+    </div>
+
+    <!-- Moderate Risk Zones -->
+    <div *ngIf="moderateZones.length > 0" class="alert-box warning">
+      <div class="alert-title-row">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span>{{ moderateZones.length }} Moderate Risk Zone{{ moderateZones.length > 1 ? 's' : '' }}</span>
+      </div>
+      <div *ngFor="let zone of moderateZones" class="alert-item">
+        <b>{{ zone.name }}</b>: {{ zone.peopleCount }} people ({{ zone.density | number:'1.1-1' }} p/m²)
+      </div>
+    </div>
+
+  
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div *ngIf="mostCrowdedZone" class="stat-tile">
+        <div class="stat-header crowded-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+          </svg>
+          <span>Most Crowded</span>
+        </div>
+        <div class="stat-value">{{ mostCrowdedZone.name }}</div>
+        <div class="stat-sub">{{ mostCrowdedZone.peopleCount }} people</div>
+      </div>
+  
+      <div *ngIf="zones.length > 0" class="stat-tile">
+        <div class="stat-header density-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+          </svg>
+          <span>Max Density</span>
+        </div>
+        <div class="stat-value">{{ maxDensity | number:'1.1-1' }} p/m²</div>
+        <div class="stat-sub">{{ maxDensityZone?.name || 'N/A' }}</div>
+      </div>
+    </div>
+  
+    <!-- Safe Status -->
+    <div *ngIf="isAllSafe" class="alert-box success">
+      <span>All Zones Operating Normally</span>
+    </div>
+  </div>
+  

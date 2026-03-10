@@ -1,0 +1,28 @@
+<div class="camera-panel">
+    <div class="panel-header">
+      <h2>Camera Feed</h2>
+      <div class="status">
+        <span style="color: #22c55e">●</span>
+        {{ onlineCount() }} / {{ cameras().length }} Online
+      </div>
+    </div>
+  
+    <!-- Camera Selector -->
+    <div class="camera-grid">
+      @for (camera of cameras().slice(0, 6); track camera.id) {
+        <button 
+          class="cam-btn" 
+          type="button"
+          [class.active]="selectedCamera()?.id === camera.id"
+          (click)="selectCamera(camera)"
+          >
+          <div class="id-row">
+            <span [style.color]="camera.status === 'online' ? '#22c55e' : '#ef4444'">●</span>
+            {{ camera.id }}
+          </div>
+          <div class="loc">{{ camera.location }}</div>
+        </button>
+      }
+    </div>
+  </div>
+  

@@ -1,0 +1,44 @@
+<div class="dashboard-wrapper">
+    <app-header></app-header>
+     <!-- Notification Panel (Bell Icon) -->
+    <app-alert-panel 
+    [alerts]="alerts"
+    (acknowledgeAlert)="onAcknowledgeAlert($event)"
+    (dismissAlert)="onDismissAlert($event)">
+  </app-alert-panel>
+
+    <!-- Main Dashboard Grid -->
+    <div class="main-grid">
+      <div class="map-section">
+        <app-live-map-view [zones]="zones" (zoneClick)="onZoneClick($event)"></app-live-map-view>
+      </div>
+  
+      <div class="risk-section">
+        <app-risk-panel [zones]="zones"></app-risk-panel>
+      </div>
+  
+      <div class="camera-section">
+        <!-- <div class="content-placeholder"> -->
+          <app-camera-feed-panel [cameras]="cameras" [zones]="zones"></app-camera-feed-panel>
+        <!-- </div> -->
+      </div>
+  
+      <div class="analytics-section">
+        <!-- <div class="content-placeholder">
+          <h3>Analytics</h3>
+          <p>Charts and data visualization</p>
+        </div> -->
+        <app-analytics-panel [historicalData]="historicalData" [zones]="zones"></app-analytics-panel>
+      </div>
+    </div>
+  
+    <!-- Footer -->
+    <footer class="footer-status-bar">
+      <div>Crowd Management Dashboard v1.0 | AI Intelligence</div>
+      <div class="live-indicator">
+        <div class="dot"></div>
+        <span>Live | Last Update: {{ lastUpdate | date:'shortTime' }}</span>
+      </div>
+    </footer>
+  </div>
+  

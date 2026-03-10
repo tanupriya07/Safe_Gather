@@ -1,0 +1,186 @@
+// :host {
+//     display: block;
+//   }
+  
+// Theme Variables
+$bg-slate-900: #0f172a;
+$bg-slate-800: #1e293b;
+$text-white: #ffffff;
+$text-gray-400: #94a3b8;
+$text-gray-500: #64748b;
+
+// Alert Colors
+$color-danger: #ef4444;   // red-500
+$color-risk: #f97316;     // orange-500
+$color-warning: #eab308;  // yellow-500
+$color-safe: #22c55e;     // green-500
+$color-info: #60a5fa;     // blue-400
+$color-stats: #a855f7;    // purple-400
+
+.risk-card {
+  background-color: $bg-slate-900;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  height: 100%;
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+
+    h2 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: $text-white;
+      margin: 0;
+    }
+    
+    .header-icon { color: $color-warning; }
+  }
+
+  // Progress Bar Section
+  .score-section {
+    margin-bottom: 1.5rem;
+
+    .score-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+
+      .label { color: $text-gray-400; }
+      .value { font-weight: 600; }
+    }
+
+    .progress-container {
+      position: relative;
+      width: 100%;
+      height: 1rem;
+      background-color: $bg-slate-800;
+      border-radius: 9999px;
+      overflow: hidden;
+
+      .progress-bar {
+        height: 100%;
+        transition: width 1s ease-out;
+      }
+    }
+
+    .axis-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: $text-gray-500;
+      margin-top: 0.25rem;
+    }
+  }
+
+  // Alert Box Styling (Used for Danger, Risk, and Bottlenecks)
+  .alert-box {
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    border-radius: 0.25rem;
+    border: 1px solid;
+    background-color: rgba(0, 0, 0, 0.1); // Fallback
+
+    .alert-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .alert-item {
+      font-size: 0.75rem;
+    //   color: #cbd5e1; // gray-300
+    //   margin-bottom: 0.25rem;
+    // font-size: 0.85rem; // Slightly larger base text
+    margin-bottom: 0.5rem;
+    color: #e2e8f0;
+    
+    b {
+        font-size: 1.0rem;      // Makes the name significantly bigger
+        font-weight: 700;       // Extra bold
+        display: inline-block;  // Allows for better spacing
+        margin-right: 4px;
+        
+    }
+    
+
+
+    }
+
+    // Color Variations
+    &.danger { background-color: rgba($color-danger, 0.1); border-color: $color-danger; color: $color-danger; }
+    &.risk { background-color: rgba($color-risk, 0.1); border-color: $color-risk; color: $color-risk; }
+    &.warning { background-color: rgba($color-warning, 0.1); border-color: $color-warning; color: $color-warning; }
+    &.success { background-color: rgba($color-safe, 0.1); border-color: $color-safe; color: $color-safe; text-align: center; }
+  }
+
+  // Bottom Stats Grid
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-top: 1rem;
+
+    .stat-tile {
+      background-color: $bg-slate-800;
+      border-radius: 0.25rem;
+      padding: 0.75rem;
+
+      .stat-header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.25rem;
+        font-size: 0.75rem;
+        color: $text-gray-400;
+
+        &.crowded-icon { color: $color-info; }
+        &.density-icon { color: $color-stats; }
+      }
+
+      .stat-value {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: $text-white;
+      }
+
+      .stat-sub {
+        font-size: 0.75rem;
+        color: $text-gray-400;
+      }
+    }
+  }
+}
+
+// Target the 'b' specifically inside the danger box
+.alert-box.danger {
+    .alert-item b {
+      color: $color-danger !important;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+  }
+  
+  // Target the 'b' specifically inside the risk box
+  .alert-box.risk {
+    .alert-item b {
+      color: $color-risk !important;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+  }
+
+  .alert-box.warning {
+    .alert-item b {
+      color: $color-warning !important;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+  }

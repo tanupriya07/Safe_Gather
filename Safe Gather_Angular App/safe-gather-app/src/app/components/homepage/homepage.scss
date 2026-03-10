@@ -1,0 +1,150 @@
+// Theme Colors
+$bg-slate-950: #020617;
+$bg-slate-900: #0f172a;
+$border-slate-800: #1e293b;
+$critical-bg: #450a0a; // red-900
+$critical-border: #ef4444; // red-500
+$high-risk-bg: #431407; // orange-900
+$high-risk-border: #f97316; // orange-500
+
+.dashboard-wrapper {
+  min-height: 100vh;
+  background-color: $bg-slate-950;
+  display: flex;
+  flex-direction: column;
+
+  // 12x12 CSS Grid Layout
+  .main-grid {
+    padding: 1rem;
+    gap: 1rem;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(12, 1fr);
+    height: calc(100vh - 140px); // Adjust based on header/footer height
+
+    .map-section { grid-column: span 9; grid-row: span 8; }
+    .risk-section { grid-column: span 3; grid-row: span 8; }
+    .camera-section { grid-column: span 5; grid-row: span 4; }
+    .analytics-section { grid-column: span 7; grid-row: span 4; }
+
+    // Placeholder styling
+    .content-placeholder {
+      background-color: $bg-slate-900;
+      border-radius: 0.5rem;
+      padding: 1rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      p { color: #94a3b8; font-size: 0.875rem; margin-top: 0.5rem; }
+    }
+  }
+}
+
+// .map-container {
+//     aspect-ratio: 16 / 9;
+//     width: 100%;
+//     height: auto; // This lets the grid define the maximum bounds
+//     max-height: 100%; 
+//     object-fit: contain;
+//   }
+
+.map-section {
+    // Ensure the section itself fills the grid
+    height: 100%;
+    
+    .map-container {
+      width: 100%;
+      height: 100%; // Change 'auto' to 100% to fill the grid cell
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+  }
+  
+
+// Fixed Alert System
+.alert-notifications-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 28rem; // max-w-md
+
+  .alert-card {
+    border: 2px solid;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    animation: slide-in 0.3s ease-out;
+    position: relative;
+
+    &.critical { background-color: $critical-bg; border-color: $critical-border; }
+    &.high-risk { background-color: $high-risk-bg; border-color: $high-risk-border; }
+
+    .alert-layout { display: flex; align-items: flex-start; gap: 0.75rem; }
+
+    .icon-box {
+      padding: 0.5rem;
+      border-radius: 50%;
+      color: white;
+      &.bg-red { background-color: $critical-border; }
+      &.bg-orange { background-color: $high-risk-border; }
+    }
+
+    .alert-content {
+      flex: 1;
+      .alert-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.25rem;
+        h4 { margin: 0; font-weight: 600; color: white; display: flex; align-items: center; gap: 0.5rem; }
+        .close-btn { background: none; border: none; color: #cbd5e1; cursor: pointer; &:hover { color: white; } }
+      }
+      .details { font-size: 0.875rem; color: white; margin-bottom: 0.5rem; }
+      .message { font-size: 0.875rem; color: #e2e8f0; margin-bottom: 0.75rem; }
+      .meta { display: flex; gap: 1rem; font-size: 0.75rem; color: #cbd5e1; margin-bottom: 0.75rem; }
+      .ack-btn {
+        width: 100%; border: none; border-radius: 0.25rem; padding: 0.5rem; font-weight: 600; cursor: pointer; color: white;
+        display: flex; align-items: center; justify-content: center; gap: 0.5rem; transition: background 0.2s;
+        &.critical-btn { background-color: $critical-border; &:hover { background-color: #dc2626; } }
+        &.high-btn { background-color: $high-risk-border; &:hover { background-color: #ea580c; } }
+      }
+    }
+  }
+}
+
+// Status Bar
+.footer-status-bar {
+  background-color: $bg-slate-900;
+  border-top: 1px solid $border-slate-800;
+  padding: 0.5rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #94a3b8;
+
+  .live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background-color: #22c55e; animation: pulse 2s infinite; }
+  }
+}
+
+// Animations
+@keyframes slide-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
